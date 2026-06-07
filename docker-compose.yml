@@ -1,0 +1,36 @@
+services:
+
+  node1:
+    build: .
+    environment:
+      NODE_ID: 1
+
+  node2:
+    build: .
+    environment:
+      NODE_ID: 2
+
+  node3:
+    build: .
+    environment:
+      NODE_ID: 3
+
+  node4:
+    build: .
+    environment:
+      NODE_ID: 4
+      MODE: pbft
+
+  node5:
+    build: .
+    environment:
+      NODE_ID: 5
+      MODE: paxos
+
+  client:
+    build: .
+    command: python src/client.py
+
+  adversary:
+    build: .
+    command: python src/adversary.py
